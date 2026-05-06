@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CRMP MOBILE COMMUNITY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #14161a;
+            --bg-panel: #1c1f26;
+            --accent: #ffec00;
+            --text-main: #f1f5f9;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; 
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .accent-text { font-family: 'Syncopate', sans-serif; }
+        
+        .hero-glow {
+            background: radial-gradient(circle at 50% 30%, #252a35 0%, var(--bg-main) 70%);
+            height: 100%;
+        }
+
+        .page-wrapper {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .page-section {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 80px 20px 100px 20px; 
+            box-sizing: border-box;
+        }
+
+        .page-section.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-main {
+            background: var(--accent);
+            color: #000;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 18px 35px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .btn-main:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 35px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            transition: 0.3s;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        .btn-outline:hover { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+
+        .info-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .step-num {
+            background: var(--accent);
+            color: #000;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .donate-input {
+            background: #0f1115;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            width: 100%;
+            outline: none;
+        }
+
+        .blur-card {
+            background: #0a0b0d;
+            border: 1px dashed var(--accent);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            text-align: center;
+        }
+        .blur-card .card-text { filter: blur(8px); opacity: 0.2; font-weight: 900; }
+        .blur-card::after {
+            content: "НАЖМИ ДЛЯ КОПИРОВАНИЯ (T-BANK)";
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 900; color: var(--accent);
+        }
+        .copied::after { content: "СКОПИРОВАНО!"; color: #00ff88; }
+    </style>
+</head>
+<body class="hero-glow">
+
+    <nav class="fixed top-0 w-full z-[100] p-6 flex justify-between items-center max-w-7xl mx-auto left-0 right-0 bg-black/40 backdrop-blur-xl border-b border-white/5">
+        <div class="accent-text text-xl italic cursor-pointer" onclick="goToPage('main')">
+            CRMP <span class="text-yellow-400">MOBILE</span>
+        </div>
+        <div class="flex space-x-4 md:space-x-12 text-[10px] font-black uppercase tracking-widest text-gray-500">
+            <button onclick="goToPage('main')" class="hover:text-white transition nav-link text-white" id="nav-main">Главная</button>
+            <button onclick="goToPage('servers')" class="hover:text-white transition nav-link" id="nav-servers">Серверы</button>
+            <button onclick="goToPage('howtoplay')" class="hover:text-white transition nav-link" id="nav-howtoplay">Как играть</button>
+            <button onclick="goToPage('donate')" class="text-yellow-400 nav-link" id="nav-donate">Донат</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        
+        <section id="main" class="page-section active">
+            <div class="max-w-4xl w-full text-center lg:text-left mx-auto mb-10">
+                <div class="h-1 w-20 bg-yellow-400 mb-8 mx-auto lg:mx-0"></div>
+                <h1 class="accent-text text-5xl md:text-8xl leading-tight mb-8 italic uppercase">
+                    CRMP MOBILE <br> <span class="text-yellow-400">COMMUNITY</span>
+                </h1>
+                <p class="text-gray-500 text-xs md:text-sm uppercase tracking-[0.4em] mb-12 leading-loose">
+                    Эстетика улиц в твоем смартфоне. <br>
+                    <span class="text-white">Стань легендой в мире, где правила пишешь ты.</span>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
+                    <button onclick="goToPage('howtoplay')" class="btn-main">Начать играть</button>
+                    <button onclick="goToPage('donate')" class="btn-outline">Донат</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="howtoplay" class="page-section">
+            <div class="max-w-5xl w-full mx-auto my-auto">
+                <h2 class="accent-text text-3xl mb-12 italic text-center uppercase">Быстрый старт</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="info-card">
+                        <div class="step-num">1</div>
+                        <h3 class="font-black uppercase text-sm mb-2">Лаунчер</h3>
+                        <p class="text-gray-500 text-[11px] leading-relaxed">Скачай и установи наш официальный клиент для игры.</p>
+                        <button class="mt-4 text-yellow-400 text-[10px] font-bold uppercase underline">Скачать .APK</button>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="step-num">2</div>
+                        <h3 class="font-black uppercase text-sm mb-2">Запуск</h3>
+                        <p class="text-gray-500 text-[11px] leading-relaxed">Открой приложение и нажми заветную кнопку «Играть».</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="step-num">3</div>
+                        <h3 class="font-black uppercase text-sm mb-2">Загрузка</h3>
+                        <p class="text-gray-500 text-[11px] leading-relaxed">Дождись полной установки кеша и файлов сервера.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="step-num">4</div>
+                        <h3 class="font-black uppercase text-sm mb-2">Кайфуй</h3>
+                        <p class="text-gray-500 text-[11px] leading-relaxed">Заходи на сервер, создавай персонажа и наслаждайся!</p>
+                    </div>
+
+                </div>
+                <div class="mt-12 text-center">
+                    <button onclick="goToPage('main')" class="btn-outline !text-[10px] py-3">Я всё понял</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="servers" class="page-section">
+            <div class="max-w-5xl w-full mx-auto my-auto">
+                <h2 class="accent-text text-3xl mb-12 italic text-center uppercase">Мониторинг</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="info-card !bg-[#1c1f26]">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-yellow-400/10 rounded-xl flex items-center justify-center text-yellow-400 text-2xl font-black italic">#1</div>
+                                <div>
+                                    <h3 class="font-black uppercase italic text-lg tracking-tighter">COMMUNITY MOBILE</h3>
+                                    <span class="text-[#00ff88] text-[9px] font-black uppercase">● Online</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xl font-black italic">0 <span class="text-[10px] text-gray-600">/ 1000</span></div>
+                            </div>
+                        </div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-yellow-400 h-full w-[0%]"></div>
+                        </div>
+                    </div>
+
+                    <div class="info-card !bg-[#1c1f26] opacity-50">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-gray-600 text-2xl font-black italic">#2</div>
+                                <div>
+                                    <h3 class="font-black uppercase italic text-lg tracking-tighter text-gray-500">COMMUNITY MOBILE</h3>
+                                    <span class="text-red-500 text-[9px] font-black uppercase">● In Progress</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-lock text-gray-700 text-lg"></i>
+                        </div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="donate" class="page-section">
+            <div class="max-w-2xl w-full mx-auto my-auto">
+                <div class="bg-[#1c1f26] border border-white/10 rounded-[32px] p-8 md:p-10 shadow-2xl relative">
+                    <div class="text-center mb-10">
+                        <h2 class="accent-text text-2xl italic text-yellow-400 uppercase">Донат-панель</h2>
+                        <p class="text-gray-500 text-[9px] uppercase font-bold tracking-widest mt-2">Пополнение счета</p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <input type="text" placeholder="Ваш Игровой Ник" class="donate-input font-bold">
+                        <input type="number" placeholder="Сумма (₽)" class="donate-input font-bold">
+                        <input type="text" value="CRMP MOBILE COMMUNITY" disabled class="donate-input border-yellow-400/20 text-yellow-400 font-black">
+
+                        <div class="p-6 bg-black/40 rounded-2xl border-l-4 border-yellow-400 text-[10px] leading-relaxed text-gray-400 uppercase">
+                            1. Укажите данные выше.<br>
+                            2. Скопируйте номер ниже для T-BANK.<br>
+                            <span class="text-white font-black italic">3. ПОСЛЕ ОПЛАТЫ ДОНАТ ВЫДАСТ ГЛАВНЫЙ АДМИНИСТРАТОР ИЛИ КТО-ТО ИЗ СТАРШЕЙ АДМИНИСТРАЦИИ (5-15 МИН).</span>
+                        </div>
+
+                        <div id="copyBlock" class="blur-card" onclick="copyCard()">
+                            <span class="card-text">4400 0000 0000 0000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const TARGET_CARD = "4400 0000 0000 0000"; // Номер твоей карты
+
+        function goToPage(pageId) {
+            const allSections = document.querySelectorAll('.page-section');
+            allSections.forEach(sec => sec.classList.remove('active'));
+
+            const activeSec = document.getElementById(pageId);
+            activeSec.classList.add('active');
+            activeSec.scrollTop = 0;
+
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('text-white', 'text-yellow-400'));
+            const currentLink = document.getElementById('nav-' + pageId);
+            if(pageId === 'donate' || pageId === 'howtoplay') currentLink.classList.add('text-yellow-400');
+            else currentLink.classList.add('text-white');
+        }
+
+        function copyCard() {
+            navigator.clipboard.writeText(TARGET_CARD.replace(/\s/g, '')).then(() => {
+                const block = document.getElementById('copyBlock');
+                block.classList.add('copied');
+                setTimeout(() => block.classList.remove('copied'), 2500);
+            });
+        }
+    </script>
+</body>
+</html>
