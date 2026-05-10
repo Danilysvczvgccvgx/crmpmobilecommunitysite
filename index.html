@@ -179,7 +179,8 @@
                         <div class="step-num">1</div>
                         <h3 class="font-black uppercase text-sm mb-2">Лаунчер</h3>
                         <p class="text-gray-500 text-[11px] leading-relaxed">Скачай и установи наш официальный клиент для игры.</p>
-                        <button class="mt-4 text-yellow-400 text-[10px] font-bold uppercase underline">Скачать .APK</button>
+                        <!-- ИЗМЕНЕНО: Теперь это ссылка на скачивание -->
+                        <a href="community_launcher.apk" download class="mt-4 text-yellow-400 text-[10px] font-bold uppercase underline inline-block">Скачать .APK</a>
                     </div>
 
                     <div class="info-card">
@@ -207,6 +208,7 @@
             </div>
         </section>
 
+        <!-- Остальные секции (серверы, донат) остаются без изменений -->
         <section id="servers" class="page-section">
             <div class="max-w-5xl w-full mx-auto my-auto">
                 <h2 class="accent-text text-3xl mb-12 italic text-center uppercase">Мониторинг</h2>
@@ -276,7 +278,7 @@
     </div>
 
     <script>
-        const TARGET_CARD = "4400 0000 0000 0000"; // Номер твоей карты
+        const TARGET_CARD = "4400 0000 0000 0000"; 
 
         function goToPage(pageId) {
             const allSections = document.querySelectorAll('.page-section');
