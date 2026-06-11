@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRMP MOBILE COMMUNITY</title>
+    <title>GALAXY RUSSIA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-main: #14161a;
-            --bg-panel: #1c1f26;
-            --accent: #ffec00;
+            --bg-main: #070913; /* Чуть более выраженный глубокий космический оттенок */
+            --bg-panel: rgba(13, 15, 24, 0.75);
+            --accent: #a855f7;
             --text-main: #f1f5f9;
         }
 
@@ -27,8 +27,9 @@
 
         .accent-text { font-family: 'Syncopate', sans-serif; }
         
+        /* СДЕЛАЛИ ФОН ЧУТЬ ЯРЧЕ И НАСЫЩЕННЕЕ */
         .hero-glow {
-            background: radial-gradient(circle at 50% 30%, #252a35 0%, var(--bg-main) 70%);
+            background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.35) 0%, rgba(59, 130, 246, 0.14) 45%, var(--bg-main) 75%);
             height: 100%;
         }
 
@@ -69,9 +70,16 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* КРАСИВЫЙ СТАТИЧНЫЙ ЦВЕТ НАЗВАНИЯ */
+        .galaxy-title {
+            color: #d8b4fe; 
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.2);
+            letter-spacing: 2px;
+        }
+
         .btn-main {
             background: var(--accent);
-            color: #000;
+            color: #fff;
             font-weight: 900;
             text-transform: uppercase;
             padding: 18px 35px;
@@ -81,65 +89,60 @@
             align-items: center;
             gap: 10px;
             cursor: pointer;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
         }
-        .btn-main:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .btn-main:hover { transform: scale(1.05); filter: brightness(1.2); box-shadow: 0 0 30px rgba(168, 85, 247, 0.8); }
 
         .btn-outline {
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            background: rgba(0, 0, 0, 0.3);
             padding: 18px 35px;
             clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
             transition: 0.3s;
             font-weight: 700;
             text-transform: uppercase;
             color: #fff;
+            backdrop-blur: md;
         }
-        .btn-outline:hover { border-color: var(--accent); background: rgba(255,255,255,0.05); }
-
-        .btn-mini {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: #fff;
-            padding: 8px 20px;
-            font-size: 10px;
-            font-weight: 900;
-            text-transform: uppercase;
-            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
-            transition: 0.3s;
-        }
+        .btn-outline:hover { border-color: var(--accent); background: rgba(168, 85, 247, 0.15); box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
 
         .info-card {
             background: var(--bg-panel);
-            border: 1px solid rgba(255,255,255,0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.15);
             border-radius: 20px;
-            padding: 25px;
+            padding: 30px;
             transition: 0.3s;
         }
+        .info-card:hover { border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 0 25px rgba(168, 85, 247, 0.2); }
 
         .step-num {
             background: var(--accent);
-            color: #000;
-            width: 30px;
-            height: 30px;
+            color: #fff;
+            width: 36px;
+            height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            border-radius: 8px;
-            margin-bottom: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
         }
 
         .donate-input {
-            background: #0f1115;
-            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.25);
             color: #fff;
             padding: 16px;
             border-radius: 12px;
             width: 100%;
             outline: none;
         }
+        .donate-input:focus { border-color: var(--accent); box-shadow: 0 0 15px rgba(168, 85, 247, 0.3); }
 
         .blur-card {
-            background: #0a0b0d;
+            background: rgba(0, 0, 0, 0.5);
             border: 1px dashed var(--accent);
             padding: 20px;
             border-radius: 12px;
@@ -159,7 +162,8 @@
         }
 
         .social-block-btn {
-            background: rgba(255,255,255,0.02);
+            background: rgba(13, 15, 24, 0.6);
+            backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.05);
             padding: 24px;
             border-radius: 16px;
@@ -168,31 +172,33 @@
             justify-content: space-between;
             transition: 0.3s;
         }
-        .social-block-btn.tg:hover { border-color: #26a5e4; background: rgba(38,165,228,0.05); }
-        .social-block-btn.vk:hover { border-color: #0077ff; background: rgba(0,119,255,0.05); }
-        .social-block-btn.yt:hover { border-color: #ff0000; background: rgba(255,0,0,0.05); }
+        .social-block-btn.tg:hover { border-color: #26a5e4; background: rgba(38,165,228,0.08); box-shadow: 0 0 20px rgba(38,165,228,0.2); }
+        .social-block-btn.vk:hover { border-color: #0077ff; background: rgba(0,119,255,0.08); box-shadow: 0 0 20px rgba(0,119,255,0.2); }
+        .social-block-btn.yt:hover { border-color: #ff0000; background: rgba(255,0,0,0.08); box-shadow: 0 0 20px rgba(255,0,0,0.2); }
     </style>
 </head>
 <body class="hero-glow">
 
-    <nav class="fixed top-0 w-full z-[100] p-4 md:p-6 flex flex-col lg:flex-row justify-between items-center max-w-7xl mx-auto left-0 right-0 bg-black/60 backdrop-blur-xl border-b border-white/5 gap-4 lg:gap-0">
-        <div class="accent-text text-xl italic cursor-pointer w-auto text-center lg:text-left" onclick="goToPage('main')">
-            CRMP <span class="text-yellow-400">MOBILE</span>
+    <!-- ВЕРХНЕЕ ГЛАВНОЕ МЕНЮ -->
+    <nav class="fixed top-0 w-full z-[100] p-4 md:p-6 flex flex-col lg:flex-row justify-between items-center max-w-7xl mx-auto left-0 right-0 bg-black/70 backdrop-blur-xl border-b border-purple-500/10 gap-4 lg:gap-0">
+        <div class="accent-text text-xl italic cursor-pointer w-auto text-center lg:text-left tracking-wider text-white" onclick="goToPage('main')">
+            GALAXY <span class="text-purple-500 drop-shadow-[0_0_12px_rgba(168,85,247,0.65)]">RUSSIA</span>
         </div>
         
-        <div class="flex flex-wrap justify-center lg:justify-end items-center gap-x-4 md:gap-x-5 gap-y-2 text-[10px] font-black uppercase tracking-widest text-gray-500">
+        <!-- Панель навигации -->
+        <div class="flex flex-wrap justify-center lg:justify-end items-center gap-x-4 md:gap-x-5 gap-y-2 text-[10px] font-black uppercase tracking-widest text-gray-400">
             <button onclick="goToPage('main')" class="hover:text-white transition nav-link text-white" id="nav-main">Главная</button>
             <button onclick="goToPage('servers')" class="hover:text-white transition nav-link" id="nav-servers">Серверы</button>
-            <button onclick="goToPage('howtoplay')" class="hover:text-white transition nav-link" id="nav-howtoplay">Как играть</button>
+            <button onclick="goToPage('download')" class="hover:text-white transition nav-link" id="nav-download">Как скачать</button>
             <button onclick="goToPage('donate')" class="hover:text-white transition nav-link" id="nav-donate">Донат</button>
-            <a href="#" target="_blank" class="hover:text-white transition text-yellow-400 border-b border-dashed border-yellow-400/40">Форум</a>
+            <a href="#" target="_blank" class="hover:text-white transition text-purple-400 border-b border-dashed border-purple-400/40">Форум</a>
             
             <span class="text-white/10 hidden sm:inline">|</span>
 
             <button onclick="goToPage('knowledge')" class="hover:text-white transition nav-link flex items-center gap-1" id="nav-knowledge">
                 <i class="fa-solid fa-book"></i> База знаний
             </button>
-            <button onclick="goToPage('socials')" class="hover:text-white transition nav-link flex items-center gap-1 text-yellow-400/90" id="nav-socials">
+            <button onclick="goToPage('socials')" class="hover:text-white transition nav-link flex items-center gap-1 text-purple-400/90" id="nav-socials">
                 <i class="fa-solid fa-share-nodes"></i> Соцсети
             </button>
         </div>
@@ -200,135 +206,127 @@
 
     <div class="page-wrapper">
         
+        <!-- ГЛАВНАЯ СЕКЦИЯ -->
         <section id="main" class="page-section active">
             <div class="max-w-5xl w-full text-center lg:text-left mx-auto">
-                <div class="h-1 w-20 bg-yellow-400 mb-8 mx-auto lg:mx-0"></div>
-                <h1 class="accent-text text-5xl md:text-8xl leading-tight mb-8 italic uppercase">
-                    CRMP MOBILE <br> <span class="text-yellow-400">COMMUNITY</span>
+                <div class="h-1 w-20 bg-purple-500 mb-8 mx-auto lg:mx-0 shadow-[0_0_15px_rgba(168,85,247,0.8)]"></div>
+                <h1 class="accent-text text-5xl md:text-7xl lg:text-8xl leading-tight mb-8 italic uppercase galaxy-title font-black">
+                    GALAXY <br> RUSSIA
                 </h1>
-                <p class="text-gray-500 text-xs md:text-sm uppercase tracking-[0.4em] mb-12 leading-loose">
-                    Эстетика улиц в твоем смартфоне. <br>
+                <p class="text-gray-400 text-xs md:text-sm uppercase tracking-[0.4em] mb-12 leading-loose">
+                    Космический уровень твоего КРМП опыта. <br>
                     <span class="text-white">Стань легендой в мире, где правила пишешь ты.</span>
                 </p>
                 <div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
-                    <button onclick="goToPage('howtoplay')" class="btn-main">Начать играть</button>
+                    <button onclick="goToPage('download')" class="btn-main">Начать играть</button>
                     <button onclick="goToPage('donate')" class="btn-outline">Донат</button>
                 </div>
             </div>
         </section>
 
-        <section id="howtoplay" class="page-section">
-            <div class="max-w-5xl w-full mx-auto my-auto">
-                <h2 class="accent-text text-3xl mb-12 italic text-center uppercase">Быстрый старт</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- СЕКЦИЯ КАК СКАЧАТЬ -->
+        <section id="download" class="page-section">
+            <div class="max-w-4xl w-full mx-auto my-auto">
+                <h2 class="accent-text text-3xl mb-12 italic text-center uppercase tracking-wide text-white">Как скачать</h2>
+                
+                <!-- Два шага -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                     
-                    <div class="info-card">
-                        <div class="step-num">1</div>
-                        <h3 class="font-black uppercase text-sm mb-2">Лаунчер</h3>
-                        <p class="text-gray-500 text-[11px] leading-relaxed">Скачай и установи наш official клиент для игры.</p>
-                        <a href="https://github.com/Danilysvczvgccvgx/crmpmobilecommunitysite/releases/download/V1.3/obt.apk" download class="mt-4 text-yellow-400 text-[10px] font-bold uppercase underline inline-block">Скачать .APK</a>
-                    </div>
-
-                    <div class="info-card">
-                        <div class="step-num">2</div>
-                        <h3 class="font-black uppercase text-sm mb-2">Запуск</h3>
-                        <p class="text-gray-500 text-[11px] leading-relaxed">Открой приложение и нажми заветную кнопку «Играть».</p>
-                    </div>
-
-                    <div class="info-card">
-                        <div class="step-num">3</div>
-                        <h3 class="font-black uppercase text-sm mb-2">Загрузка</h3>
-                        <p class="text-gray-500 text-[11px] leading-relaxed">Дождись полной установки кеша и файлов сервера.</p>
-                    </div>
-
-                    <div class="info-card">
-                        <div class="step-num">4</div>
-                        <h3 class="font-black uppercase text-sm mb-2">Кайфуй</h3>
-                        <p class="text-gray-500 text-[11px] leading-relaxed">Заходи на сервер, создавай персонажа и наслаждайся!</p>
-                    </div>
-
-                </div>
-
-                <div class="mt-12 text-center">
-                    <button onclick="goToPage('main')" class="btn-outline !text-[10px] py-3">Я всё понял</button>
-                </div>
-            </div>
-        </section>
-
-        <section id="servers" class="page-section">
-            <div class="max-w-5xl w-full mx-auto my-auto">
-                <h2 class="accent-text text-3xl mb-12 italic text-center uppercase">Мониторинг</h2>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="info-card !bg-[#1c1f26]">
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 bg-yellow-400/10 rounded-xl flex items-center justify-center text-yellow-400 text-2xl font-black italic">#1</div>
-                                <div>
-                                    <h3 class="font-black uppercase italic text-lg tracking-tighter">COMMUNITY MOBILE</h3>
-                                    <div class="flex items-center gap-2 mt-0.5">
-                                        <span class="text-[#00ff88] text-[9px] font-black uppercase">● Online</span>
-                                        <span class="text-gray-600 text-[9px] font-black uppercase">| Вход через Лаунчер</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="text-right">
-                                <div class="text-xl font-black italic">0 <span class="text-[10px] text-gray-600">/ 1000</span></div>
-                            </div>
-                        </div>
-                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
-                            <div class="bg-yellow-400 h-full w-[0%]"></div>
-                        </div>
-                    </div>
-
-                    <div class="info-card !bg-[#1c1f26] opacity-50 flex flex-col justify-between">
+                    <!-- Шаг 1 -->
+                    <div class="info-card flex flex-col justify-between">
                         <div>
-                            <div class="flex justify-between items-start mb-6">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-gray-600 text-2xl font-black italic">#2</div>
-                                    <div>
-                                        <h3 class="font-black uppercase italic text-lg tracking-tighter text-gray-500">COMMUNITY MOBILE</h3>
-                                        <span class="text-yellow-400 text-[9px] font-black uppercase tracking-widest">● Будущий</span>
-                                    </div>
-                                </div>
-                                <i class="fa-solid fa-lock text-gray-700 text-lg"></i>
-                            </div>
-                            <div class="w-full bg-white/5 h-1.5 rounded-full mb-6"></div>
+                            <div class="step-num">1</div>
+                            <h3 class="font-black uppercase text-sm mb-3 text-white tracking-wider">Установка файлов игры</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-6">Скачайте установщик — он автоматически загрузит кэш игры со всеми необходимыми файлами.</p>
                         </div>
-                        <div class="text-right">
-                            <button class="btn-mini !cursor-not-allowed opacity-60" disabled>Тех. работы</button>
-                        </div>
+                        <a href="https://github.com/Danilysvczvgccvgx/crmpmobilecommunitysite/releases/download/V1.1/OBTGAMES.apk" class="w-full text-center bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 hover:border-purple-500 text-[11px] font-black uppercase tracking-widest py-3 px-4 rounded-xl block transition shadow-md">
+                            <i class="fa-solid fa-download mr-2"></i> Скачать Установщик .APK
+                        </a>
                     </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="info-card flex flex-col justify-between">
+                        <div>
+                            <div class="step-num">2</div>
+                            <h3 class="font-black uppercase text-sm mb-3 text-white tracking-wider">Вход в игру</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-6">Скачайте игровой APK, введите свой никнейм и нажимайте «Играть». Погрузитесь в наш мир!</p>
+                        </div>
+                        <a href="https://github.com/Danilysvczvgccvgx/crmpmobilecommunitysite/releases/download/V1.2/OBTGAMESSERVER.apk" class="w-full text-center bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 hover:border-purple-500 text-[11px] font-black uppercase tracking-widest py-3 px-4 rounded-xl block transition shadow-md">
+                            <i class="fa-solid fa-gamepad mr-2"></i> Скачать Игровой APK
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Примечание -->
+                <div class="p-6 bg-black/40 backdrop-blur-md rounded-2xl border border-purple-500/20 text-xs leading-relaxed text-gray-400 uppercase tracking-wide text-center">
+                    <span class="text-purple-500 font-black italic block mb-1 text-sm">● Примечание:</span>
+                    Если вы уже скачали установщик, его не обязательно удалять — просто обновите его до актуального игрового лаунчера.
+                </div>
+
+                <div class="mt-10 text-center">
+                    <button onclick="goToPage('main')" class="btn-outline !text-[10px] py-3">Вернуться на главную</button>
                 </div>
             </div>
         </section>
 
+        <!-- СЕКЦИЯ МОНИТОРИНГ -->
+        <section id="servers" class="page-section">
+            <div class="max-w-2xl w-full mx-auto my-auto">
+                <h2 class="accent-text text-3xl mb-12 italic text-center uppercase text-white">Мониторинг</h2>
+                
+                <div class="info-card">
+                    <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 mb-6">
+                        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                            <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-400 text-2xl font-black italic">#1</div>
+                            <div>
+                                <h3 class="font-black uppercase italic text-lg tracking-tighter text-white">Galaxy</h3>
+                                <div class="flex items-center justify-center sm:justify-start gap-2 mt-0.5">
+                                    <span class="text-[#00ff88] text-[9px] font-black uppercase">● Online</span>
+                                    <span class="text-gray-500 text-[9px] font-black uppercase">| Вход через игровой лаунчер</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center sm:text-right">
+                            <div class="text-xl font-black italic text-white">0 <span class="text-[10px] text-gray-500">/ 50</span></div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-purple-500 h-full w-[0%]"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ ДОНАТ -->
         <section id="donate" class="page-section">
             <div class="max-w-2xl w-full mx-auto my-auto">
-                <div class="bg-[#1c1f26] border border-white/10 rounded-[32px] p-8 md:p-10 shadow-2xl relative">
+                <div class="info-card !p-8 md:!p-10 shadow-2xl relative">
                     <div class="text-center mb-10">
-                        <h2 class="accent-text text-2xl italic text-yellow-400 uppercase">Донат-панель</h2>
+                        <h2 class="accent-text text-2xl italic text-purple-400 uppercase">Донат-панель</h2>
                         <p class="text-gray-500 text-[9px] uppercase font-bold tracking-widest mt-2">Пополнение счета</p>
                     </div>
 
                     <div class="space-y-5">
                         <input type="text" placeholder="Ваш Игровой Ник" class="donate-input font-bold">
                         <input type="number" placeholder="Сумма (₽)" class="donate-input font-bold">
-                        <input type="text" value="CRMP MOBILE COMMUNITY" disabled class="donate-input border-yellow-400/20 text-yellow-400 font-black">
+                        <input type="text" value="GALAXY RUSSIA" disabled class="donate-input border-purple-500/20 text-purple-400 font-black">
 
-                        <div class="p-6 bg-black/40 rounded-2xl border-l-4 border-yellow-400 text-[10px] leading-relaxed text-gray-400 uppercase">
-                            1. Укажите данные выше.<br>
-                            2. Скопируйте номер ниже для T-BANK.<br>
-                            <span class="text-white font-black italic">3. ПОСЛЕ ОПЛАТЫ ДОНАТ ВЫДАСТ ГЛАВНЫЙ АДМИНИСТРАТОР ИЛИ КТО-ТО ИЗ СТАРШЕЙ АДМИНИСТРАЦИИ (5-15 МИН).</span>
+                        <div class="p-6 bg-black/50 rounded-2xl border-l-4 border-purple-500 text-[10px] leading-relaxed text-gray-400 uppercase">
+                            1. Укажите ваши данные выше.<br>
+                            2. Скопируйте номер карты ниже для перевода через Т-Банк.<br>
+                            <span class="text-white font-black italic">3. После оплаты донат будет выдан главным администратором или кем-то из старшей администрации (в течение 5–15 минут).</span>
                         </div>
 
                         <div id="copyBlock" class="blur-card" onclick="copyCard()">
                             <span class="card-text">4400 0000 0000 0000</span>
-                            <span id="copyStatus" class="card-status">Нажми для копирования (T-BANK)</span>
+                            <span id="copyStatus" class="card-status">Нажми для копирования (Т-Банк)</span>
                         </div>
 
                         <div class="pt-2">
                             <a href="#" target="_blank" class="w-full btn-main justify-center !text-xs py-4">
-                                <i class="fa-brands fa-telegram text-sm"></i> Подтвердить оплату в ТГ
+                                <i class="fa-brands fa-telegram text-sm"></i> Подтвердить оплату в Telegram
                             </a>
                         </div>
                     </div>
@@ -336,30 +334,32 @@
             </div>
         </section>
 
+        <!-- РАЗДЕЛ: БАЗА ЗНАНИЙ -->
         <section id="knowledge" class="page-section">
             <div class="max-w-2xl w-full mx-auto my-auto text-center">
-                <div class="info-card border-dashed border-yellow-400/30 p-12 bg-gradient-to-b from-[#1c1f26] to-[#14161a]">
-                    <div class="w-16 h-16 rounded-full bg-yellow-400/10 flex items-center justify-center text-yellow-400 mx-auto mb-6">
+                <div class="info-card p-12">
+                    <div class="w-16 h-16 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 mx-auto mb-6">
                         <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
                     </div>
                     <h2 class="accent-text text-xl md:text-2xl italic uppercase text-white mb-3">База знаний</h2>
-                    <p class="text-yellow-400 font-black text-xs md:text-sm uppercase tracking-widest">
-                        Недоступна, скоро...
+                    <p class="text-purple-400 font-black text-xs md:text-sm uppercase tracking-widest">
+                        Раздел временно недоступен. Скоро открытие!
                     </p>
                 </div>
             </div>
         </section>
 
+        <!-- РАЗДЕЛ: СОЦСЕТИ -->
         <section id="socials" class="page-section">
             <div class="max-w-2xl w-full mx-auto my-auto">
-                <h2 class="accent-text text-3xl mb-4 italic text-center uppercase text-yellow-400">Наши соцсети</h2>
+                <h2 class="accent-text text-3xl mb-4 italic text-center uppercase text-purple-400">Наши соцсети</h2>
                 <p class="text-center text-gray-500 text-[10px] uppercase tracking-widest mb-10">Официальные сообщества проекта</p>
                 
                 <div class="space-y-4">
                     <a href="#" target="_blank" class="social-block-btn tg">
                         <div class="flex items-center gap-4">
                             <i class="fa-brands fa-telegram text-2xl text-[#26a5e4]"></i>
-                            <div class="font-black text-sm uppercase tracking-wider text-white">Telegram Канал</div>
+                            <div class="font-black text-sm uppercase tracking-wider text-white">Telegram-канал</div>
                         </div>
                         <i class="fa-solid fa-chevron-right text-gray-600 text-xs"></i>
                     </a>
@@ -367,7 +367,7 @@
                     <a href="#" target="_blank" class="social-block-btn vk">
                         <div class="flex items-center gap-4">
                             <i class="fa-brands fa-vk text-2xl text-[#0077ff]"></i>
-                            <div class="font-black text-sm uppercase tracking-wider text-white">ВКонтакте Сообщество</div>
+                            <div class="font-black text-sm uppercase tracking-wider text-white">Сообщество ВКонтакте</div>
                         </div>
                         <i class="fa-solid fa-chevron-right text-gray-600 text-xs"></i>
                     </a>
@@ -375,7 +375,7 @@
                     <a href="#" target="_blank" class="social-block-btn yt">
                         <div class="flex items-center gap-4">
                             <i class="fa-brands fa-youtube text-2xl text-[#ff0000]"></i>
-                            <div class="font-black text-sm uppercase tracking-wider text-white">YouTube Канал</div>
+                            <div class="font-black text-sm uppercase tracking-wider text-white">YouTube-канал</div>
                         </div>
                         <i class="fa-solid fa-chevron-right text-gray-600 text-xs"></i>
                     </a>
@@ -399,15 +399,15 @@
             }
 
             document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('text-white', 'text-yellow-400');
+                link.classList.remove('text-white', 'text-purple-400');
                 link.classList.add('text-gray-500');
             });
 
             const currentLink = document.getElementById('nav-' + pageId);
             if (currentLink) {
                 currentLink.classList.remove('text-gray-500');
-                if (['donate', 'howtoplay', 'socials', 'knowledge'].includes(pageId)) {
-                    currentLink.classList.add('text-yellow-400');
+                if (['donate', 'download', 'socials', 'knowledge'].includes(pageId)) {
+                    currentLink.classList.add('text-purple-400');
                 } else {
                     currentLink.classList.add('text-white');
                 }
@@ -421,7 +421,7 @@
                 statusText.style.color = "#00ff88";
                 
                 setTimeout(() => {
-                    statusText.innerText = "Нажми для копирования (T-BANK)";
+                    statusText.innerText = "Нажми для копирования (Т-Банк)";
                     statusText.style.color = "var(--accent)";
                 }, 2500);
             });
